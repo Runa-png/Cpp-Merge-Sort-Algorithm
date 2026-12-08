@@ -1,20 +1,22 @@
+#pragma once
+
 #include <vector>
 #include <map>
 #include <string>
+#include <unordered_map>
+#include <variant>
 
+template <typename TemplateItem>
 class sortVector {
   public:
-    sortVector(std::vector<std::map<std::string, std::string>>, std::string);
-    void start();
-    void split();
-    void merge();
-    void doubleVectToSingleVect();
+    std::vector<TemplateItem> allTemplateDataVector;
+    std::string keySelected;
 
-    // Variables
-    std::string selectedKey;
-    std::vector<std::map<std::string, std::string>> const& allSongDataVector;
-    std::vector<std::vector<std::map<std::string, std::string>>> changeableSongDataVectorVector;
-    std::vector<std::map<std::string, std::string>> changeableSongDataVector; // DO NOT CONFUSE WITH VectorVector
+    std::vector<TemplateItem> start();
+    sortVector(std::vector<TemplateItem>, std::string);
+    std::vector<std::vector<TemplateItem>> splitVectorFunction();
+    std::vector<TemplateItem> mergeVectorVectorFunction(std::vector<std::vector<TemplateItem>>);
+    std::unordered_map<std::string, std::string> getValue(const TemplateItem&);
 };
 
-void printVectorVector(std::vector<std::vector<std::map<std::string, std::string>>>);
+#include "sortVect.tpp"

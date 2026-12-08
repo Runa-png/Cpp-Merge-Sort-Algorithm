@@ -3,41 +3,49 @@
 #include <map>
 #include <string>
 
+#include "main.h"
 #include "functionality/sortVect.h"
 
 int main() {
-  std::vector<std::map<std::string, std::string>> songs;
+  std::vector<song> songs;
 
-  songs.push_back({{"albumName", "GIRL HELL 1999"}, {"artistName", "femtanyl"}, {"fileLocation", "GIRL^HELL^1999*GIRL^HELL^1999.mp3"}, {"id", "1"}, {"songName", "GIRL HELL 1999"}});
-  songs.push_back({{"albumName", "KATAMARI"}, {"artistName", "femtanyl"}, {"fileLocation", "KATAMARI*KATAMARI.mp3"}, {"id", "2"}, {"songName", "KATAMARI"}});
-  songs.push_back({{"albumName", "PUSH UR T3MPRR"}, {"artistName", "femtanyl"}, {"fileLocation", "PUSH^UR^T3MPRR*PUSH^UR^T3MPRR.mp3"}, {"id", "3"}, {"songName", "PUSH UR T3MPRR"}});
-  // songs.push_back({{"albumName", "NASTYWERKKKK!"}, {"artistName", "femtanyl,ISSBROKIE"}, {"fileLocation", "NASTYWERKKKK!*NASTYWERKKKK!.mp3"}, {"id", "4"}, {"songName", "NASTYWERKKKK!"}});
-  // songs.push_back({{"albumName", "DINNER!"}, {"artistName", "femtanyl"}, {"fileLocation", "DINNER!*DINNER!.mp3"}, {"id", "5"}, {"songName", "DINNER!"}});
-  // songs.push_back({{"albumName", "LOVESICK, CANNIBAL!"}, {"artistName", "femtanyl,takihasdied"}, {"fileLocation", "LOVESICK,^CANNIBAL!*LOVESICK,^CANNIBAL!.mp3"}, {"id", "6"}, {"songName", "LOVESICK, CANNIBAL!"}});
-  // songs.push_back({{"albumName", "MURDER EVERY 1 U KNOW!"}, {"artistName", "femtanyl,takihasdied"}, {"fileLocation", "MURDER^EVERY^1^U^KNOW!*MURDER^EVERY^1^U^KNOW!.mp3"}, {"id", "7"}, {"songName", "MURDER EVERY 1 U KNOW!"}});
-  // songs.push_back({{"albumName", "P3T"}, {"artistName", "femtanyl"}, {"fileLocation", "P3T*P3T.mp3"}, {"id", "8"}, {"songName", "P3T"}});
-  // songs.push_back({{"albumName", "REACTOR"}, {"artistName", "femtanyl"}, {"fileLocation", "ATTACKING^VERTICAL*REACTOR.mp3"}, {"id", "9"}, {"songName", "ATTACKING VERTICAL"}});
-  // songs.push_back({{"albumName", "M3 N MIN3"}, {"artistName", "femtanyl,Danny Brown"}, {"fileLocation", "M3^N^MIN3*M3^N^MIN3.mp3"}, {"id", "10"}, {"songName", "M3 N MIN3"}});
-  // songs.push_back({{"albumName", "REACTOR"}, {"artistName", "femtanyl"}, {"fileLocation", "IT'S^TIME*REACTOR.mp3"}, {"id", "11"}, {"songName", "IT'S TIME"}});
-  // songs.push_back({{"albumName", "REACTOR"}, {"artistName", "femtanyl"}, {"fileLocation", "WEIGHTLESS!*REACTOR.mp3"}, {"id", "12"}, {"songName", "WEIGHTLESS!"}});
-  // songs.push_back({{"albumName", "REACTOR"}, {"artistName", "femtanyl"}, {"fileLocation", "DINNER!*REACTOR.mp3"}, {"id", "13"}, {"songName", "DINNER!"}});
-  // songs.push_back({{"albumName", "REACTOR"}, {"artistName", "femtanyl,Danny Brown"}, {"fileLocation", "M3^N^MIN3*REACTOR.mp3"}, {"id", "14"}, {"songName", "M3 N MIN3"}});
-  // songs.push_back({{"albumName", "REACTOR"}, {"artistName", "femtanyl"}, {"fileLocation", "AND^I'M^GONE*REACTOR.mp3"}, {"id", "15"}, {"songName", "AND I'M GONE"}});
-  // songs.push_back({{"albumName", "WORLDWID3"}, {"artistName", "femtanyl,zombAe"}, {"fileLocation", "WORLDWID3*WORLDWID3.mp3"}, {"id", "16"}, {"songName", "WORLDWID3"}});
-  // songs.push_back({{"albumName", "WEIGHTLESS!"}, {"artistName", "femtanyl"}, {"fileLocation", "WEIGHTLESS!*WEIGHTLESS!.mp3"}, {"id", "17"}, {"songName", "WEIGHTLESS!"}});
-  // songs.push_back({{"albumName", "AND I'M GONE"}, {"artistName", "femtanyl"}, {"fileLocation", "AND^I'M^GONE*AND^I'M^GONE.mp3"}, {"id", "18"}, {"songName", "AND I'M GONE"}});
-  // songs.push_back({{"albumName", "S33K H3LP"}, {"artistName", "femtanyl"}, {"fileLocation", "S33K^H3LP*S33K^H3LP.mp3"}, {"id", "19"}, {"songName", "S33K H3LP"}});
-  // songs.push_back({{"albumName", "CHASER"}, {"artistName", "femtanyl"}, {"fileLocation", "ACT^RIGHT*CHASER.mp3"}, {"id", "20"}, {"songName", "ACT RIGHT"}});
-  // songs.push_back({{"albumName", "CHASER"}, {"artistName", "femtanyl"}, {"fileLocation", "P3T*CHASER.mp3"}, {"id", "21"}, {"songName", "P3T"}});
-  // songs.push_back({{"albumName", "CHASER"}, {"artistName", "femtanyl"}, {"fileLocation", "PUSH^UR^T3MPRR*CHASER.mp3"}, {"id", "22"}, {"songName", "PUSH UR T3MPRR"}});
-  // songs.push_back({{"albumName", "CHASER"}, {"artistName", "femtanyl"}, {"fileLocation", "KATAMARI*CHASER.mp3"}, {"id", "23"}, {"songName", "KATAMARI"}});
-  // songs.push_back({{"albumName", "CHASER"}, {"artistName", "femtanyl,takihasdied"}, {"fileLocation", "MURDER^EVERY^1^U^KNOW!*CHASER.mp3"}, {"id", "24"}, {"songName", "MURDER EVERY 1 U KNOW!"}});
-  // songs.push_back({{"albumName", "CHASER"}, {"artistName", "femtanyl"}, {"fileLocation", "GIRL^HELL^1999*CHASER.mp3"}, {"id", "25"}, {"songName", "GIRL HELL 1999"}});
-  // songs.push_back({{"albumName", "I MIGHT B3 SICK"}, {"artistName", "femtanyl"}, {"fileLocation", "I^MIGHT^B3^SICK*I^MIGHT^B3^SICK.mp3"}, {"id", "26"}, {"songName", "I MIGHT B3 SICK"}});
-  // songs.push_back({{"albumName", "ACT RIGHT"}, {"artistName", "femtanyl"}, {"fileLocation", "ACT^RIGHT*ACT^RIGHT.mp3"}, {"id", "27"}, {"songName", "ACT RIGHT"}});
+  songs.push_back({28, "GIRL HELL 1999", "femtanyl", "GIRL HELL 1999", "GIRL^HELL^1999*GIRL^HELL^1999.mp3"});
+  songs.push_back({29, "KATAMARI", "femtanyl", "KATAMARI", "KATAMARI*KATAMARI.mp3"});
+  songs.push_back({30, "PUSH UR T3MPRR", "femtanyl", "PUSH UR T3MPRR", "PUSH^UR^T3MPRR*PUSH^UR^T3MPRR.mp3"});
+  songs.push_back({31, "NASTYWERKKKK!", "femtanyl,ISSBROKIE", "NASTYWERKKKK!", "NASTYWERKKKK!*NASTYWERKKKK!.mp3"});
+  songs.push_back({32, "DINNER!", "femtanyl", "DINNER!", "DINNER!*DINNER!.mp3"});
+  songs.push_back({33, "LOVESICK, CANNIBAL!", "femtanyl,takihasdied", "LOVESICK, CANNIBAL!", "LOVESICK,^CANNIBAL!*LOVESICK,^CANNIBAL!.mp3"});
+  songs.push_back({34, "MURDER EVERY 1 U KNOW!", "femtanyl,takihasdied", "MURDER EVERY 1 U KNOW!", "MURDER^EVERY^1^U^KNOW!*MURDER^EVERY^1^U^KNOW!.mp3"});
+  songs.push_back({35, "P3T", "femtanyl", "P3T", "P3T*P3T.mp3"});
+  songs.push_back({36, "ATTACKING VERTICAL", "femtanyl", "REACTOR", "ATTACKING^VERTICAL*REACTOR.mp3"});
+  songs.push_back({37, "M3 N MIN3", "femtanyl,Danny Brown", "M3 N MIN3", "M3^N^MIN3*M3^N^MIN3.mp3"});
+  songs.push_back({38, "IT'S TIME", "femtanyl", "REACTOR", "IT'S^TIME*REACTOR.mp3"});
+  songs.push_back({39, "WEIGHTLESS!", "femtanyl", "REACTOR", "WEIGHTLESS!*REACTOR.mp3"});
+  songs.push_back({40, "DINNER!", "femtanyl", "REACTOR", "DINNER!*REACTOR.mp3"});
+  songs.push_back({41, "M3 N MIN3", "femtanyl,Danny Brown", "REACTOR", "M3^N^MIN3*REACTOR.mp3"});
+  songs.push_back({42, "AND I'M GONE", "femtanyl", "REACTOR", "AND^I'M^GONE*REACTOR.mp3"});
+  songs.push_back({43, "WORLDWID3", "femtanyl,zombAe", "WORLDWID3", "WORLDWID3*WORLDWID3.mp3"});
+  songs.push_back({44, "WEIGHTLESS!", "femtanyl", "WEIGHTLESS!", "WEIGHTLESS!*WEIGHTLESS!.mp3"});
+  songs.push_back({45, "AND I'M GONE", "femtanyl", "AND I'M GONE", "AND^I'M^GONE*AND^I'M^GONE.mp3"});
+  songs.push_back({46, "S33K H3LP", "femtanyl", "S33K H3LP", "S33K^H3LP*S33K^H3LP.mp3"});
+  songs.push_back({47, "ACT RIGHT", "femtanyl", "CHASER", "ACT^RIGHT*CHASER.mp3"});
+  songs.push_back({48, "P3T", "femtanyl", "CHASER", "P3T*CHASER.mp3"});
+  songs.push_back({49, "PUSH UR T3MPRR", "femtanyl", "CHASER", "PUSH^UR^T3MPRR*CHASER.mp3"});
+  songs.push_back({50, "KATAMARI", "femtanyl", "CHASER", "KATAMARI*CHASER.mp3"});
+  songs.push_back({51, "MURDER EVERY 1 U KNOW!", "femtanyl,takihasdied", "CHASER", "MURDER^EVERY^1^U^KNOW!*CHASER.mp3"});
+  songs.push_back({52, "GIRL HELL 1999", "femtanyl", "CHASER", "GIRL^HELL^1999*CHASER.mp3"});
+  songs.push_back({53, "I MIGHT B3 SICK", "femtanyl", "I MIGHT B3 SICK", "I^MIGHT^B3^SICK*I^MIGHT^B3^SICK.mp3"});
+  songs.push_back({54, "ACT RIGHT", "femtanyl", "ACT RIGHT", "ACT^RIGHT*ACT^RIGHT.mp3"});
+  songs.push_back({55, "Remember", "yuigot,Yachiyo Runami(cv.Saori Hayami),Cosmic Princess Kaguya!", "Cosmic Princess Kaguya!", "Remember*Cosmic^Princess^Kaguya!.mp3"});
+  songs.push_back({56, "Starry Sea", "Aqu3ra,Yachiyo Runami(cv.Saori Hayami),Cosmic Princess Kaguya!", "Cosmic Princess Kaguya!", "Starry^Sea*Cosmic^Princess^Kaguya!.mp3"});
+  songs.push_back({57, "Watashiwa Watashino Kotoga Suki", "HoneyWorks,Kaguya(cv.Yuko Natsuyoshi),Cosmic Princess Kaguya!", "Cosmic Princess Kaguya!", "Watashiwa^Watashino^Kotoga^Suki*Cosmic^Princess^Kaguya!.mp3"});
 
-  sortVector sortVectorObj = sortVector(songs, "albumName");
-  sortVectorObj.start();
+  sortVector sorter = sortVector(songs, "id");
+  std::vector<song> sortedSongVector = sorter.start();
+
+  for (song songItem : sortedSongVector) {
+    std::cout << songItem.id << std::endl;
+  }
 
   return 0;
-}
+};
